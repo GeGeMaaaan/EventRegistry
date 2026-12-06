@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f4ed;
+  color: #123e36;
+  font:
+    17px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+header {
+  border-bottom: 1px solid #c4cfc4;
+}
+header > div,
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 24px 34px;
+}
+header > div,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+a {
+  color: #175b4c;
+  text-underline-offset: 4px;
+}
+.brand {
+  font-weight: 750;
+  text-decoration: none;
+}
+main {
+  padding-top: 58px;
+}
+.eyebrow,
+small,
+label {
+  display: block;
+  font-weight: 650;
+  color: #537266;
+}
+h1 {
+  font:
+    normal clamp(44px, 6vw, 80px)/1.03 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 12px 0 32px;
+}
+h2 {
+  font:
+    normal 30px Georgia,
+    serif;
+  margin: 0 0 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+}
+section,
+aside {
+  padding: 28px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #c9d4c9;
+}
+aside {
+  background: #e4eddd;
+  align-self: start;
+}
+p {
+  margin: 12px 0 20px;
+}
+p:empty {
+  display: none;
+}
+button {
+  cursor: pointer;
+  background: #135344;
+  color: white;
+  padding: 12px 19px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.quiet {
+  display: block;
+  background: transparent;
+  color: #4f685e;
+  font-size: 14px;
+  padding: 12px 0 0;
+}
+code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.status {
+  padding: 14px 16px;
+  margin: 16px 0;
+  background: #edf3e8;
+  border-left: 4px solid #65885a;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  margin: 6px 0 14px;
+  border: 1px solid #718c80;
+  border-radius: 5px;
+}
+strong {
+  font:
+    48px Georgia,
+    serif;
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  main,
+  header > div {
+    padding: 20px;
+  }
+  nav {
+    gap: 14px;
+    font-size: 15px;
+  }
+}
