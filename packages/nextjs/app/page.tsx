@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+
 import { describeFailure, registry } from "./registry";
 import type { Address } from "viem";
 import { hardhat } from "viem/chains";
@@ -96,39 +96,22 @@ export default function Page() {
     }
   }
   return (
-    <>
-      <p className="eyebrow">Практикум по блокчейну</p>
-      <h1>
-        Регистрация
-        <br />
-        на мероприятие
-      </h1>
-      <div className="grid">
-        <section>
-          <h2>Мой билет</h2>
-          {address ? (
-            <>
-              <Registration key={address} address={address} correctNetwork={chainId === hardhat.id} />
-              <button className="quiet" onClick={() => disconnect()}>
-                Отключить кошелёк
-              </button>
-            </>
-          ) : (
-            <>
-              <p>Подключите кошелёк, чтобы проверить свою регистрацию и получить номер участника.</p>
-              <button disabled={!ready || isPending} onClick={connectWallet}>
-                Подключить кошелёк
-              </button>
-              <p role="status">{problem}</p>
-            </>
-          )}
-        </section>
-        <aside>
-          <h2>Как это работает</h2>
-          <p>Один адрес получает один билет. Номер появится после подтверждения транзакции в локальной сети Hardhat.</p>
-          <Link href="/status">Проверить билет по адресу →</Link>
-        </aside>
-      </div>
-    </>
+    <article className="registration">
+      <h1>Регистрация на мероприятие</h1>
+      {address ? (
+        <>
+          <Registration key={address} address={address} correctNetwork={chainId === hardhat.id} />
+          <button className="quiet" onClick={() => disconnect()}>Отключить кошелёк</button>
+        </>
+      ) : (
+        <>
+          <p>Подключите кошелёк, чтобы получить билет на практикум. На один адрес можно оформить один билет.</p>
+          <button disabled={!ready || isPending} onClick={connectWallet}>
+            {isPending ? "Подключение…" : "Подключить кошелёк"}
+          </button>
+          <p role="status">{problem}</p>
+        </>
+      )}
+    </article>
   );
 }
