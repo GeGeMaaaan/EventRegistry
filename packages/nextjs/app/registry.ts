@@ -9,8 +9,9 @@ export const registry = {
 export function describeFailure(error: unknown) {
   const reason = error instanceof Error ? error.message : String(error);
   if (/denied|reject|4001/i.test(reason)) return "Действие отменено в кошельке.";
-  if (/provider|connector not found/i.test(reason))
+  if (/provider not found|connector not found|^provider$/i.test(reason))
     return "Кошелёк недоступен. Откройте страницу в браузере с MetaMask.";
   if (/already registered/i.test(reason)) return "Этот адрес уже зарегистрирован.";
-  return "Ошибка операции. Проверьте подключение кошелька, локальную сеть и баланс тестового ETH.";
+  const details = (reason.match(/^Details: (.+)$/im)?.[1] ?? reason.split("\n")[0]).slice(0, 350);
+  return "Ошибка операции: " + details;
 }

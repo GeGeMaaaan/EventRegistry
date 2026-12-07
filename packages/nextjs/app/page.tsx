@@ -32,8 +32,11 @@ function Registration({ address, correctNetwork }: { address: Address; correctNe
         setMessage("Локальная сеть подключена.");
         return;
       }
+      setMessage("Проверяем транзакцию в Hardhat…");
+      const request = { ...registry, functionName: "register", account: address } as const;
+      const estimate = await client.estimateContractGas(request);
       setMessage("Ожидается подтверждение в кошельке…");
-      const tx = await writeContractAsync({ ...registry, functionName: "register", account: address });
+      const tx = await writeContractAsync({ ...request, gas: (estimate * 120n + 99n) / 100n });
       setHash(tx);
       setMessage("Транзакция отправлена. Ожидается включение в блок…");
       const receipt = await client.waitForTransactionReceipt({ hash: tx });
