@@ -28,49 +28,39 @@ export default function Status() {
     else setAddress(value);
   }
   return (
-    <>
-      <p className="eyebrow">Реестр мероприятия</p>
+    <article className="lookup">
       <h1>Проверка билета</h1>
-      <div className="grid">
-        <section>
-          <h2>Найти участника</h2>
-          <form onSubmit={check}>
-            <label htmlFor="wallet">Адрес кошелька Ethereum</label>
-            <input
-              id="wallet"
-              placeholder="0x…"
-              value={input}
-              onChange={e => {
-                setInput(e.target.value);
-                setAddress(undefined);
-                setInvalid(false);
-              }}
-            />
-            <button>Проверить</button>
-          </form>
-          <div aria-live="polite">
-            {invalid && <p>Введите адрес из 40 шестнадцатеричных символов после 0x.</p>}
-            {address && (
-              <div className="status">
-                {ticket.isError
-                  ? "Ошибка чтения реестра"
-                  : ticket.isFetching
-                    ? "Проверяем…"
-                    : ticket.data === 0n
-                      ? "Адрес не зарегистрирован"
-                      : ticket.data !== undefined
-                        ? "Зарегистрирован · билет № " + ticket.data
-                        : "Читаем реестр…"}
-              </div>
-            )}
+      <form onSubmit={check}>
+        <label htmlFor="wallet">Адрес кошелька Ethereum</label>
+        <input
+          id="wallet"
+          placeholder="0x…"
+          value={input}
+          onChange={e => {
+            setInput(e.target.value);
+            setAddress(undefined);
+            setInvalid(false);
+          }}
+        />
+        <button>Проверить</button>
+      </form>
+      <div aria-live="polite">
+        {invalid && <p>Введите адрес из 40 шестнадцатеричных символов после 0x.</p>}
+        {address && (
+          <div className="status">
+            {ticket.isError
+              ? "Ошибка чтения реестра"
+              : ticket.isFetching
+                ? "Проверяем…"
+                : ticket.data === 0n
+                  ? "Адрес не зарегистрирован"
+                  : ticket.data !== undefined
+                    ? "Зарегистрирован · билет № " + ticket.data
+                    : "Читаем реестр…"}
           </div>
-        </section>
-        <aside>
-          <small>Всего участников</small>
-          <strong>{count.isError ? "Ошибка связи" : (count.data?.toString() ?? "…")}</strong>
-          <p>Сведения поступают из контракта EventRegistry в сети Hardhat.</p>
-        </aside>
+        )}
       </div>
-    </>
+      <p className="count">Всего участников: {count.isError ? "Ошибка связи" : (count.data?.toString() ?? "…")}</p>
+    </article>
   );
 }

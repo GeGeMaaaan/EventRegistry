@@ -21,3 +21,6 @@ node_modules
 
 # cli
 dist
+
+AGENTS.md
+CLAUDE.md

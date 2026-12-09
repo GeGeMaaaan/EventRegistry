@@ -3,21 +3,21 @@
 }
 body {
   margin: 0;
-  background: #f5f4ed;
-  color: #123e36;
+  background: #fff;
+  color: #242424;
   font:
-    17px/1.55 "Segoe UI",
+    16px/1.55 "Segoe UI",
     Arial,
     sans-serif;
 }
 header {
-  border-bottom: 1px solid #c4cfc4;
+  border-bottom: 1px solid #ddd;
 }
 header > div,
 main {
-  max-width: 1080px;
+  max-width: 800px;
   margin: auto;
-  padding: 24px 34px;
+  padding: 24px clamp(20px, 4vw, 40px);
 }
 header > div,
 nav {
@@ -27,173 +27,112 @@ nav {
   gap: 24px;
 }
 a {
-  color: #175b4c;
+  color: inherit;
   text-underline-offset: 4px;
 }
 .brand {
-  font-weight: 750;
+  font-weight: 700;
+  text-decoration: none;
+}
+nav a {
+  font-size: 15px;
+}
+body:has(.registration) nav a[href="/"],
+body:has(.lookup) nav a[href="/status"] {
+  font-weight: 600;
   text-decoration: none;
 }
 main {
   padding-top: 58px;
 }
-.eyebrow,
-small,
-label {
-  display: block;
-  font-weight: 650;
-  color: #537266;
+article {
+  max-width: 540px;
 }
 h1 {
-  font:
-    normal clamp(44px, 6vw, 80px)/1.03 Georgia,
-    serif;
-  letter-spacing: -0.04em;
-  margin: 12px 0 32px;
-}
-h2 {
-  font:
-    normal 30px Georgia,
-    serif;
-  margin: 0 0 16px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 20px;
-}
-section,
-aside {
-  padding: 28px;
-  border-radius: 14px;
-  background: white;
-  border: 1px solid #c9d4c9;
-}
-aside {
-  background: #e4eddd;
-  align-self: start;
+  margin: 0 0 24px;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 p {
-  margin: 12px 0 20px;
+  margin: 0 0 22px;
 }
 p:empty {
   display: none;
 }
-button {
-  cursor: pointer;
-  background: #135344;
-  color: white;
-  padding: 12px 19px;
-  border: 0;
-  border-radius: 7px;
-  font: inherit;
-  font-weight: 650;
-}
-button:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-.quiet {
+small,
+label {
   display: block;
-  background: transparent;
-  color: #4f685e;
-  font-size: 14px;
-  padding: 12px 0 0;
+  color: #545454;
 }
 code {
   display: block;
+  margin-top: 4px;
   overflow-wrap: anywhere;
   font-size: 14px;
 }
 .status {
-  padding: 14px 16px;
-  margin: 16px 0;
-  background: #edf3e8;
-  border-left: 4px solid #65885a;
-}
-input {
-  width: 100%;
-  padding: 12px;
-  font: inherit;
-  margin: 6px 0 14px;
-  border: 1px solid #718c80;
-  border-radius: 5px;
-}
-strong {
-  font:
-    48px Georgia,
-    serif;
-  display: block;
-  margin: 10px 0;
-}
-@media (max-width: 720px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  header > div {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-  main,
-  header > div {
-    padding: 20px;
-  }
-  nav {
-    gap: 14px;
-    font-size: 15px;
-  }
-}
-
-body:has(.registration) {
-  background: #fff;
-  color: #242424;
-  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
-}
-body:has(.registration) header { border-color: #ddd; }
-body:has(.registration) header > div,
-main:has(.registration) {
-  max-width: 800px;
-  padding-inline: clamp(20px, 4vw, 40px);
-}
-body:has(.registration) header a { color: inherit; }
-body:has(.registration) nav a { font-size: 15px; }
-body:has(.registration) nav a[href="/"] { font-weight: 600; text-decoration: none; }
-.registration { max-width: 540px; }
-.registration h1 {
-  margin: 0 0 24px;
-  font: 600 clamp(26px, 4vw, 34px)/1.2 "Segoe UI", Arial, sans-serif;
-  letter-spacing: -.025em;
-}
-.registration p { margin: 0 0 22px; }
-.registration small { color: #545454; font-weight: 400; }
-.registration code { margin-top: 4px; }
-.registration .status {
-  background: transparent;
-  border: 0;
   border-block: 1px solid #ddd;
   margin: 20px 0;
   padding: 12px 0;
   font-weight: 600;
 }
-.registration button {
+button {
+  cursor: pointer;
+  border: 0;
   border-radius: 3px;
   background: #233e52;
+  color: white;
   padding: 9px 17px;
+  font: inherit;
   font-weight: 600;
 }
-.registration button:hover:not(:disabled) { background: #162c3c; }
-.registration button.quiet {
+button:hover:not(:disabled) {
+  background: #162c3c;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+button.quiet {
+  display: block;
   margin-top: 22px;
   padding: 0;
   color: #555;
   background: transparent;
   text-decoration: underline;
   text-underline-offset: 3px;
+  font-size: 14px;
   font-weight: 400;
 }
-.registration button.quiet:hover { background: transparent; color: #111; }
-.registration p[role="status"]:not(:empty) { margin: 18px 0; }
+button.quiet:hover:not(:disabled) {
+  background: transparent;
+  color: #111;
+}
+p[role="status"]:not(:empty),
+.count {
+  margin: 18px 0;
+}
+input {
+  width: 100%;
+  padding: 9px 12px;
+  margin: 6px 0 14px;
+  border: 1px solid #858585;
+  border-radius: 3px;
+  font: inherit;
+  color: inherit;
+}
 @media (max-width: 720px) {
-  main:has(.registration) { padding-top: 32px; }
+  header > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  nav {
+    gap: 14px;
+  }
+  main {
+    padding-top: 32px;
+  }
 }
